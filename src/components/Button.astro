@@ -1,0 +1,17 @@
+---
+/**
+ * Tinyflow button (same markup as the home page). `data-scramble-*` hooks the
+ * text-scramble hover effect from /js/custom.js.
+ */
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'secondary';
+  /** Dots icon; shown on primary buttons by default. */
+  icon?: boolean;
+  class?: string;
+}
+
+const { href, label, variant = 'primary', icon = variant === 'primary', class: className } = Astro.props;
+---
+<a class:list={['button w-inline-block', `cc-${variant}`, className]} href={href} aria-label={label} data-scramble-trigger=""><span data-scramble-target="">{label}</span>{icon && <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="0.72em" viewBox="0 0 18 13" fill="none" aria-hidden="true" class="button_icon u-flex-shrink-0"><rect x="10" width="3" height="3" rx="1.5" fill="currentColor"></rect><rect x="10" y="10" width="3" height="3" rx="1.5" fill="currentColor"></rect><rect x="15" y="5" width="3" height="3" rx="1.5" fill="currentColor"></rect><rect x="5" y="5" width="3" height="3" rx="1.5" fill="currentColor"></rect><rect x="10" y="5" width="3" height="3" rx="1.5" fill="currentColor"></rect><rect y="5" width="3" height="3" rx="1.5" fill="currentColor"></rect></svg>}</a>

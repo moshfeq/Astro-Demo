@@ -1,0 +1,98 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import Cta from '../../components/Cta.astro';
+import Button from '../../components/Button.astro';
+import SelectionBadge from '../../components/SelectionBadge.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import '../../styles/blog.css';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+  return paginate(posts, { pageSize: 15 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+
+const heading = 'Insights from Workstreet';
+const intro = 'Guides, articles, and more on compliance, privacy and security.';
+const pageTitle = page.currentPage > 1 ? `Blog – Page ${page.currentPage} | Tinyflow` : 'Blog | Tinyflow';
+---
+<BaseLayout
+  title={pageTitle}
+  description={intro}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: heading,
+    description: intro,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    blogPost: page.data.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: new URL(`/blog/${post.id}`, Astro.site).href,
+      datePublished: post.data.pubDate.toISOString().slice(0, 10),
+      author: { '@type': 'Person', name: post.data.author.name },
+    })),
+  }}
+>
+  <Navbar />
+  <main id="main" class="main">
+    <header class="section-blog-header u-isolation-isolate u-position-relative u-bg-hero u-spacing-inline-lg">
+      <div class="container">
+        <div class="home-header_top u-display-flex">
+          <div class="home-header_top_left">
+            <SelectionBadge>Workstreet Blog</SelectionBadge>
+            <h1 class="home-header_title u-text-wrap-balance u-selection-element heading-h1 u-weight-500">{heading}</h1>
+          </div>
+          <div class="home-header_top_right">
+            <div class="home-header_top_right_pattern u-pattern-line"></div>
+            <div class="home-header_top_right_block">
+              <p class="home-header_description u-text-wrap-pretty u-color-primary-green-dark text-body-1">{intro}</p>
+              <Button href="/contact" label="Book a Call" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="Blog posts" class="section-projects section-blog-posts u-spacing-inline">
+      <div class="container cc-1200">
+        <div class="projects_header u-border-line-inline u-spacing-block u-section-header-spacing-block-end u-display-grid">
+          <hgroup class="projects_header_top u-align-items-start u-display-flex u-justify-content-between">
+            <h2 class="projects_header_title u-text-wrap-balance heading-h2 u-weight-500">Latest articles</h2>
+            <p class="projects_header_description u-text-wrap-pretty text-body-1">
+              {page.total} {page.total === 1 ? 'article' : 'articles'} on security, privacy and compliance.
+            </p>
+          </hgroup>
+        </div>
+
+        <ul aria-label="Articles" role="list" class="projects_grid u-stretch-children u-list-unstyled u-position-relative u-border-line-outset-block u-grid-auto-2-column-layout u-display-grid">
+          {page.data.map((post, i) => (
+            <li>
+              <PostCard post={post} eager={i < 2} />
+            </li>
+          ))}
+        </ul>
+
+        {page.lastPage > 1 && (
+          <nav aria-label="Blog pagination" class="blog-pagination u-border-line-inline u-display-flex u-justify-content-between u-align-items-center">
+            {page.url.prev ? <Button href={page.url.prev} label="Previous" variant="secondary" /> : <span />}
+            <span class="u-font-secondary u-text-uppercase text-overline-2">
+              Page {page.currentPage} of {page.lastPage}
+            </span>
+            {page.url.next ? <Button href={page.url.next} label="Next" variant="secondary" /> : <span />}
+          </nav>
+        )}
+      </div>
+    </section>
+
+    <Cta />
+  </main>
+  <Footer />
+</BaseLayout>

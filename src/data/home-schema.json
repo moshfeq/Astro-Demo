@@ -1,0 +1,91 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Tinyflow",
+  "url": "/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "/cdn/69b90234467037aa6314013b/69c69d78164791500b2a66cd_tinyflow-logo.svg"
+  },
+  "description": "Tinyflow builds strategic Webflow websites that combine clean design, performance optimization, and conversion-focused development.",
+  "sameAs": [
+    "https://www.linkedin.com/company/tinyflow",
+    "https://www.facebook.com/tinyflowdesign"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Moshfequr Rahman",
+    "image": "/cdn/69b90234467037aa6314013b/69ccbcffaf83f16acf6d84fe_8b03dc3b35a7d92c0712cfca7090f660_founder-image.png"
+  },
+  "email": "moshfequr@tinyflow.agency",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "email": "moshfequr@tinyflow.agency"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Rahat Ahmed",
+        "jobTitle": "CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Anchorless Bangladesh"
+        },
+        "image": "/cdn/69b90234467037aa6314013b/6a01d804621afb318ceb5135_client-rahat-ahmed.png"
+      },
+      "reviewBody": "Was a pleasure working with TinyFlow on launching ExitStack. They understood the vision and worked efficiently, with great communications, to execute it. Looking forward to working with them again!",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Arifur Rahaman Naim",
+        "jobTitle": "CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "ReviewXpo"
+        },
+        "image": "/cdn/69b90234467037aa6314013b/6a01d804cbe3460c5d42d767_client-arifur-rahaman-naim.png"
+      },
+      "reviewBody": "TinyFlow took the time to understand my industry. They knew what our visitors wanted, and they did an exceptional job to meet those needs. We've seen great improvements in impression and conversion after the redesign. I vouch for them!",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Spencer Lanoue",
+        "jobTitle": "Head of Growth",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Bricks"
+        },
+        "image": "/cdn/69b90234467037aa6314013b/6a01d804ebfb2377fd4a5b29_client-spencer-lanoue.png"
+      },
+      "reviewBody": "Working with Tinyflow was seamless. They delivered pixel-perfect Figma to Webflow builds with strong SEO and accessibility focus, ensuring high performance, better rankings, and an inclusive user experience.",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      }
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "3",
+    "bestRating": "5"
+  }
+}

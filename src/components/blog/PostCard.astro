@@ -1,0 +1,41 @@
+---
+/** Blog listing card — built on the home page's `.project-card`. */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { formatDate, isoDate } from '../../utils/date';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** Eager-load the first row's images. */
+  eager?: boolean;
+}
+
+const { post, eager = false } = Astro.props;
+const { title, summary, cover, coverAlt, pubDate, author } = post.data;
+---
+<article class="project-card post-card u-position-relative">
+  <figure class="project-card_header u-bg-thumbnail u-overflow-hidden u-pattern-line">
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[500, 800, 1022]}
+      sizes="(max-width: 767px) 92vw, 511px"
+      loading={eager ? 'eager' : 'lazy'}
+      class="project-card_header_image post-card_image u-bg-neutral-white u-width-full"
+    />
+  </figure>
+  <div class="project-card_body u-display-grid">
+    <div class="post-card_meta u-display-flex u-align-items-center">
+      <span class="category-badge u-text-uppercase u-font-secondary u-bg-secondary-green-light text-overline-2">
+        <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+      </span>
+      <span class="post-card_author u-font-secondary u-text-uppercase text-overline-2">{author.name}</span>
+    </div>
+    <h2 class="u-text-wrap-balance text-title-1 u-weight-500">{title}</h2>
+    <p class="paragraph u-text-wrap-pretty">{summary}</p>
+    <span class="post-card_more u-font-secondary u-text-uppercase text-overline-2 u-weight-500" aria-hidden="true">Read post →</span>
+  </div>
+  <a href={`/blog/${post.id}`} class="u-cover w-inline-block">
+    <span class="sr-only">Read “{title}”</span>
+  </a>
+</article>
